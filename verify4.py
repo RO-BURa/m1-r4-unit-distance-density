@@ -132,6 +132,7 @@ def main(path):
     T = Fr(math.ceil(T)); cuts = [T * k / NS for k in range(NS + 1)]
     with Pool(nproc, initializer=_init, initargs=(payload,)) as pool:
         res = pool.map(_cover, [(cuts[k], cuts[k + 1]) for k in range(NS)], chunksize=1)
+    for r in res: need(r[0] != "FAIL", "kernel inequality cannot be verified near t=%.6f (value %s)" % (r[1], r[2]) if r[0] == "FAIL" else "")
     vmin, tmin = min((r[1], r[2]) for r in res)
     print("  kernel g(t) >= -eta verified on [0, %.1f] (exact rational interval ends), %d evaluations (min of g about %.9f at t = %.4f) (%.0fs)"
           % (float(T), sum(r[0] for r in res), vmin, tmin, time.time() - T0), flush=True)
@@ -216,7 +217,7 @@ def _cover(seg):
             lb = v - abs(dv) * h - arb(M2) * h * h / 2
             if lb > fl: break
             wdt = w / 2
-            if wdt < Fr(1, 2 ** 34): raise SystemExit("FAILED: kernel inequality cannot be verified near t=%.6f (value %s)" % (float(c), v))
+            if wdt < Fr(1, 2 ** 34): return ("FAIL", float(c), str(v))   # reported by the main process
         fv = float(v.mid())
         if vmin is None or fv < vmin: vmin, tmin = fv, float(c)
         a += w; wdt = min(w * 3 / 2, Fr(1, 4))

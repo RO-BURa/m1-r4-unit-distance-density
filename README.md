@@ -1,7 +1,7 @@
-# m₁(ℝ⁴) ≤ 0.073575332 — 4차원 공간의 색칠수는 14 이상
+# m₁(ℝ⁴) ≤ 0.070738457 — 4차원 공간의 색칠수는 15 이상
 
-주장: 단위거리를 피하는 ℝ⁴의 가측집합의 상밀도는 **0.073575332 이하**다. 1/13 ≈ 0.076923보다 작으므로
-가측 색칠수 χ_m(ℝ⁴) ≥ 14. Davies(arXiv:2610.12301, 정리 1.1)에 따르면 ℝ⁴에서 χ(ℝ⁴) = χ_m(ℝ⁴)이므로 보통 색칠수도 χ(ℝ⁴) ≥ 14.
+주장: 단위거리를 피하는 ℝ⁴의 가측집합의 상밀도는 **0.070738457 이하**다. 1/14 ≈ 0.071429보다 작으므로
+가측 색칠수 χ_m(ℝ⁴) ≥ 15. Davies(arXiv:2610.12301, 정리 1.1)에 따르면 ℝ⁴에서 χ(ℝ⁴) = χ_m(ℝ⁴)이므로 보통 색칠수도 χ(ℝ⁴) ≥ 15.
 
 상태: 기계 검증된 인증서. 서로 독립인 검증기 2개(`verify4.py`, `indep/verify_indep.py`)가 같은 값을 낸다.
 수학자 검토는 받지 않음. 작성일 2026-12-22 (KST). 계산과 문서 작성에 AI Assistant를 사용함.
@@ -9,11 +9,11 @@
 *English summary.* A Lagrangian (dual) certificate for a single-anchored relaxation in R^4: the conditional triple density
 m_ij(c) of points on spheres of radii r_i, r_j around an occupied anchor is expanded in Gegenbauer polynomials of S^3
 (P_l = U_l/(l+1), up to degree L = 24, explicit tail bounds beyond), with Boolean inequalities tested against Bernstein
-polynomials of degree K = 14 (weight sqrt(1-c^2)), positive semidefinite moment matrices, Bessel bridges
-(w_l(x) = 2 J_{l+1}(x)/x) to the pair correlation, F(1) = 0 and F'(1) = 0. Eleven radii.
-`python3 verify4.py cert.json` (about 3 minutes) prints `upper density <= 0.073575332`; the independently written
-`python3 indep/verify_indep.py cert.json` (about 1 minute) rebuilds every constraint from its tag, uses its own kernel
-check, and prints `<= 0.073575331`. Since 1/0.073575332 = 13.59, the measurable chromatic number of R^4 is at least 14,
+polynomials of degree K = 20 (weight sqrt(1-c^2)), positive semidefinite moment matrices, Bessel bridges
+(w_l(x) = 2 J_{l+1}(x)/x) to the pair correlation, F(1) = 0 and F'(1) = 0. Sixteen radii.
+`python3 verify4.py cert.json` (about 14 minutes) prints `upper density <= 0.070738457`; the independently written
+`python3 indep/verify_indep.py cert.json` (about 1-2 minutes) rebuilds every constraint from its tag, uses its own kernel
+check, and prints `<= 0.070738456`. Since 1/0.070738457 = 14.14, the measurable chromatic number of R^4 is at least 15,
 and by Davies' theorem so is the chromatic number. Previous best upper bound: 0.09857010 (DeCorte, de Oliveira Filho,
 Vallentin), giving chi >= 11.
 
@@ -24,7 +24,8 @@ Vallentin), giving chi >= 11.
 | 0.1168 | 8.6 | 9 | 단순 LP (Oliveira–Vallentin 방식, 이 코드로 재현) |
 | 0.09857010 | 10.1 | 11 | DeCorte–de Oliveira Filho–Vallentin (Davies 2026 표 1에서도 그대로) |
 | 0.085026240 | 11.8 | 12 | 이 방식, 반지름 5개, K = 12, L = 16 (이전 버전) |
-| **0.073575332** | **13.6** | **14** | 이 방식, 반지름 11개, K = 14, L = 24 (이 버전) |
+| 0.073575332 | 13.6 | 14 | 이 방식, 반지름 11개, K = 14, L = 24 (이전 버전) |
+| **0.070738457** | **14.1** | **15** | 이 방식, 반지름 16개, K = 20, L = 24 (이 버전) |
 
 ## 방법
 
@@ -63,11 +64,11 @@ C0 + Σ G_v x_v + ∫ g dμ ≤ 0을 정확히 합산하고, 모든 t > 0에서 
 필요: Python 3, numpy, python-flint.
 
 ```
-python3 verify4.py cert.json              # 약 3분
-python3 indep/verify_indep.py cert.json   # 약 1분
+python3 verify4.py cert.json              # 약 14분 (프로세스 4개)
+python3 indep/verify_indep.py cert.json   # 약 1~2분
 ```
 
-마지막 줄: `RESULT: ... upper density <= 0.073575332` / `<= 0.073575331` (마지막 자리 반올림 차이).
+마지막 줄: `RESULT: ... upper density <= 0.070738457` / `<= 0.070738456` (마지막 자리 반올림 차이).
 실행 결과는 `verify_output.txt`, `indep/verify_output.txt`.
 
 추가 점검 (`checks/`, 반지름 5개 인증서 기준으로 작성됨):
@@ -83,19 +84,19 @@ python3 indep/verify_indep.py cert.json   # 약 1분
 | `verify4.py` | 검증기 |
 | `build4.py` | 완화 문제의 제약을 정확한 산술로 만드는 코드 (`verify4.py`와 탐색이 같이 씀) |
 | `indep/verify_indep.py` | 처음부터 따로 짠 두 번째 검증기 |
-| `cert.json` | 승수 (정수/10¹⁵), 점 목록, 제약 태그. K = 14, L = 24, η = 2×10⁻⁵ |
+| `cert.json` | 승수 (정수/10¹⁵), 점 목록, 제약 태그. K = 20, L = 24, η = 2×10⁻⁵ |
 | `search/` | 승수를 찾은 코드 (증명에는 쓰이지 않음): `search4.py` (원문제, cvxpy + Clarabel), `mkcert4.py` (반올림), `loop4.sh` |
 | `checks/` | 위의 추가 점검 스크립트와 출력 |
 
-반지름: 1/8 1/5 321/1000 413/1000 27/50 333/500 4/5 9/10 521/500 6/5 7/5.
-재현: `K=14 L=24 TFINE=40 TFAR=3000 NFAR=300 bash search/loop4.sh r11 2e-5 <반지름 11개>`
+반지름: 1/8 147/1000 1/5 67/250 321/1000 413/1000 47/100 27/50 333/500 731/1000 4/5 9/10 49/50 521/500 6/5 7/5.
+재현: `K=20 L=24 TFINE=40 TFAR=3000 NFAR=300 EPS=1e-9 bash search/loop4.sh r16 2e-5 <반지름 16개>` (풀이 1회 약 47분, 메모리 약 7 GB)
 (첫 풀이에서 커널이 내려간 t 지점을 격자에 더한 두 번째 풀이가 이 인증서).
 
 ## 한계와 주의
 
 - 수학자 검토 없음. 기존 상한보다 크게 낮은 값이라 독립적인 재검토가 특히 필요하다.
 - 꼬리 처리에 Landau(2000)의 상수 c = 0.7857468704…를 인용한다 (수치로도 ν = 0에서 최대 0.78574687 확인).
-- χ(ℝ⁴) ≥ 14는 Davies의 정리(χ = χ_m in ℝ⁴, 2026-10 예비 원고)에 기댄다. 가측 색칠수 χ_m(ℝ⁴) ≥ 14는 이 인증서만으로 나온다.
+- χ(ℝ⁴) ≥ 15는 Davies의 정리(χ = χ_m in ℝ⁴, 2026-10 예비 원고)에 기댄다. 가측 색칠수 χ_m(ℝ⁴) ≥ 15는 이 인증서만으로 나온다.
 
 ## 인용
 

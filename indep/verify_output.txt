@@ -1,13 +1,13 @@
-certificate: n = 11 radii ['1/8', '1/5', '321/1000', '413/1000', '27/50', '333/500', '4/5', '9/10', '521/500', '6/5', '7/5'], K = 14, L = 24, 522 points, 12729 tags, scale 1000000000000000, eta = 1/50000, BR0 = 1
-multipliers: 365 eq, 12314 le (all >= 0), 50 psd (all PSD, exact)  (0.3s)
-constraints used: F1 1, bern 4785, bridge 25, chord 42, dF1 1, diag 11, err 6264, mass 1, mode 25, phi<=1 600, phi>=0 599, phiR 11, reroot 298, s>=0 66
-identity: G_delta = 0.999999997992  C0 = -0.073554953313  residual = 3.7664e-07  kernel: c1 = 3.150777374e-02, cJ = -1.2062e-01, 604 Om, 1950 products
-tail: for t >= 208, |g - c1| <= 3.0537e-02 < c1 + eta = 3.1528e-02  (Landau)
-kernel: g(t) >= -eta on (0, 208] (413 pieces with exact ends, 429 boxes); sampled min of g about -3.320643229e-06 near t = 42.5781  (54.6s)
-bound (exact) B = 0.073575330104
-RESULT: unit-distance-avoiding measurable sets in R^4 have upper density <= 0.073575331   (54.6s)
-        1/B > 13, so the measurable chromatic number of R^4 is >= 14.
+certificate: n = 16 radii ['1/8', '147/1000', '1/5', '67/250', '321/1000', '413/1000', '47/100', '27/50', '333/500', '731/1000', '4/5', '9/10', '49/50', '521/500', '6/5', '7/5'], K = 20, L = 24, 1378 points, 32774 tags, scale 1000000000000000, eta = 1/50000, BR0 = 1
+multipliers: 949 eq, 31775 le (all >= 0), 50 psd (all PSD, exact)  (0.9s)
+constraints used: F1 1, bern 13944, bridge 25, chord 82, dF1 1, diag 16, err 16536, mass 1, mode 25, phi<=1 600, phi>=0 599, phiR 16, reroot 832, s>=0 96
+identity: G_delta = 0.999999999942  C0 = -0.070718411813  residual = 4.4169e-08  kernel: c1 = 3.392264811e-02, cJ = 1.4308e-01, 607 Om, 3825 products
+tail: for t >= 328, |g - c1| <= 3.3858e-02 < c1 + eta = 3.3943e-02  (Landau)
+kernel: g(t) >= -eta on (0, 328] (653 pieces with exact ends, 679 boxes); sampled min of g about -1.438899698e-05 near t = 43.0547  (73.9s)
+bound (exact) B = 0.070738455986
+RESULT: unit-distance-avoiding measurable sets in R^4 have upper density <= 0.070738456   (73.9s)
+        1/B > 14, so the measurable chromatic number of R^4 is >= 15.
 
-real	0m54.724s
-user	2m31.706s
-sys	0m1.697s
+real	1m14.052s
+user	4m31.797s
+sys	0m0.142s
