@@ -12,7 +12,7 @@ import build4 as BE
 log = lambda *a: print(*a, flush=True); T0 = time.time(); E = lambda k, d: os.environ.get(k, d)
 out = sys.argv[1]; R = sys.argv[2:]
 K = int(E("K", "14")); L = int(E("L", "24")); TMAX = float(E("TMAX", "120"))
-tg = np.concatenate([np.arange(0.04, 40, 0.04), np.arange(40, TMAX, 1.0), np.geomspace(TMAX, float(E("TFAR", "20000")), int(E("NFAR", "600")))])
+tg = np.concatenate([np.arange(0.04, float(E("TFINE", "80")), 0.04), np.arange(float(E("TFINE", "80")), TMAX, 0.5), np.geomspace(TMAX, float(E("TFAR", "20000")), int(E("NFAR", "600")))])
 if E("EXTRA", ""): tg = np.concatenate([tg, np.load(E("EXTRA", ""))])
 tg = np.unique(tg); nt = len(tg)
 BE.DIM = int(E("DIM", "4"))
@@ -135,7 +135,8 @@ mult = dict(R=R, K=K, L=L, SOS=SOS, D=D, DGRID=E("DGRID", "1/200"), BR0=E("BR0",
             le=[(LEidx[k][0], LEidx[k][1], float(v)) for k, v in enumerate(cle.dual_value) if v > 0],
             psd=[(ci, [np.array(c_.dual_value) for c_ in con] if isinstance(con, list) else np.array(con.dual_value)) for ci, con in cpsd], delta=float(x.value[vid[('dl',)]]),
             points=[(i, j, str(c)) for i, j, c in S.points])
-# dense float check of g(t) >= 0 on [0, TFAR]
+pickle.dump(mult, open(out, 'wb'))
+# dense float check of g(t) >= 0 on [0, TDENSE]
 gco = {}
 def accg(mu, w):
     for b, cf in mu.items(): gco[b] = gco.get(b, 0.0) + w * fl(cf)
@@ -151,11 +152,17 @@ for ci, Z in mult["psd"]:
         for u in range(N): accg(border[u][1], -(Z[0][0, u + 1] + Z[0][u + 1, 0]))
         continue
     for (a, b), (t, mu, k0) in C[ci][1].items(): accg(mu, -Z[a, b])
-dense = np.concatenate([np.arange(0.002, 200, 0.002), np.arange(200, float(E("TFAR", "20000")), 0.05)])
+dense = np.concatenate([np.arange(0.002, 200, 0.002), np.arange(200, float(E("TDENSE", "3000")), 0.02)])
 viol = []
 for c0 in range(0, len(dense), 200000):
-    ts = dense[c0:c0 + 200000]; gv = np.zeros(len(ts))
-    for b, cf in gco.items(): gv += cf * evalb(b, ts)
+    ts = dense[c0:c0 + 200000]; gv = np.zeros(len(ts)); wc = {}
+    for b, cf in gco.items():
+        if b[0] == 'ww':
+            l = b[1]
+            for r in (b[2], b[3]):
+                if (l, r) not in wc: wc[(l, r)] = ww(l, ts * float(r))
+            gv += cf * wc[(l, b[2])] * wc[(l, b[3])]
+        else: gv += cf * evalb(b, ts)
     bad = np.where(gv < -1e-9)[0]
     if len(bad):
         loc = bad[(gv[bad] <= np.roll(gv, 1)[bad]) & (gv[bad] <= np.roll(gv, -1)[bad])]

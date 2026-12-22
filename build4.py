@@ -221,18 +221,20 @@ class System:
         for i in range(n):
             for j in range(i, n):
                 c = (R[i] ** 2 + R[j] ** 2 - 1) / (2 * R[i] * R[j])
-                if -1 < c < 1: C.append(('eq', self.point(i, j, c), {}, Fr(0), ('chord', i, j)))
+                if -1 < c < 1:
+                    t = self.point(i, j, c); C.append(('eq', t, {}, Fr(0), ('chord', i, j, self.npoint - 1)))
         ang = lambda p, q, o: (p * p + q * q - o * o) / (2 * p * q)
         for i in range(n):
             for j in range(i, n):
                 for kk in range(j, n):
                     a, b, cc = R[i], R[j], R[kk]
                     if a + b <= cc or a + cc <= b or b + cc <= a: continue
+                    k0 = self.npoint
                     e1 = self.point(i, j, ang(a, b, cc)); e2 = self.point(i, kk, ang(a, cc, b)); e3 = self.point(j, kk, ang(b, cc, a))
-                    for e in (e2, e3):
+                    for w_, e in ((1, e2), (2, e3)):   # tag: m at point k0 equals m at point k0 + w_
                         t = dict(e1)
                         for v, c in e.items(): addto(t, v, -c)
-                        C.append(('eq', t, {}, Fr(0), ('reroot', i, j, kk)))
+                        C.append(('eq', t, {}, Fr(0), ('reroot', i, j, kk, k0, k0 + w_)))
         # Boolean inequalities g <= 0, tested against nonnegative polynomials of c (weight sqrt(1-c^2))
         K = self.K; beta = bern4(K) if (set(self.BT) - self.SOS) else None; D = self.D
         for i in range(n):

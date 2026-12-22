@@ -24,4 +24,10 @@ def rat(Z):
 psd = {str(ci): rat(Z) for ci, Z in m["psd"]}
 doc = dict(format="m1r4-lagrange-v1", scale=S, R=m["R"], K=m["K"], L=m["L"], SOS=m["SOS"], D=m["D"], DGRID=m["DGRID"], BR0=m["BR0"],
            eta=int(eta * S), eq=eqo, le=leo, psd=psd)
+import build4 as BE
+BE.DIM = 4
+Sys = BE.System(m["R"], L=m["L"], K=m["K"], SOS=m["SOS"], SOSD=m["D"], dgrid=Fr(m["DGRID"]), bridge0=m["BR0"] == "1"); C = Sys.build()
+used = set(int(k) for k in list(eqo) + list(leo) + list(psd))
+doc["points"] = [[i, j, str(c)] for (i, j, c) in Sys.points]   # point evaluation k: (radius index i, j, cosine c)
+doc["tags"] = {str(i): [str(x) for x in C[i][4]] for i in sorted(used)}   # descriptive only; the verifier rebuilds C
 json.dump(doc, open(out, "w")); print("written", out, len(eqo), len(leo), len(psd))

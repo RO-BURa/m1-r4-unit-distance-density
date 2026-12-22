@@ -1,28 +1,30 @@
-# m₁(ℝ⁴) ≤ 0.085026240 < 1/11 — 4차원 공간의 색칠수는 12 이상
+# m₁(ℝ⁴) ≤ 0.073575332 — 4차원 공간의 색칠수는 14 이상
 
-주장: 단위거리를 피하는 ℝ⁴의 가측집합의 상밀도는 **0.085026240 이하**다. 1/11 ≈ 0.090909보다 작으므로
-가측 색칠수 χ_m(ℝ⁴) ≥ 12. Davies(arXiv:2610.12301, 정리 1.1)에 따르면 ℝ⁴에서 χ(ℝ⁴) = χ_m(ℝ⁴)이므로 보통 색칠수도 χ(ℝ⁴) ≥ 12.
+주장: 단위거리를 피하는 ℝ⁴의 가측집합의 상밀도는 **0.073575332 이하**다. 1/13 ≈ 0.076923보다 작으므로
+가측 색칠수 χ_m(ℝ⁴) ≥ 14. Davies(arXiv:2610.12301, 정리 1.1)에 따르면 ℝ⁴에서 χ(ℝ⁴) = χ_m(ℝ⁴)이므로 보통 색칠수도 χ(ℝ⁴) ≥ 14.
 
-상태: 기계 검증된 인증서 (검증기 1개 + 독립 재합산 1개). 수학자 검토는 받지 않음.
-작성일 2026-12-22 (KST). 계산과 문서 작성에 AI Assistant를 사용함.
+상태: 기계 검증된 인증서. 서로 독립인 검증기 2개(`verify4.py`, `indep/verify_indep.py`)가 같은 값을 낸다.
+수학자 검토는 받지 않음. 작성일 2026-12-22 (KST). 계산과 문서 작성에 AI Assistant를 사용함.
 
 *English summary.* A Lagrangian (dual) certificate for a single-anchored relaxation in R^4: the conditional triple density
 m_ij(c) of points on spheres of radii r_i, r_j around an occupied anchor is expanded in Gegenbauer polynomials of S^3
-(P_l = U_l/(l+1), up to degree L = 16, explicit tail bounds beyond), with Boolean inequalities tested against Bernstein
-polynomials of degree K = 12 (weight sqrt(1-c^2)), positive semidefinite moment matrices, Bessel bridges
-(w_l(x) = 2 J_{l+1}(x)/x) to the pair correlation, F(1) = 0 and F'(1) = 0. Five radii 1/5, 2/5, 3/5, 4/5, 1.
-`python3 verify4.py cert.json` checks everything in exact rational / ball arithmetic in about 20 seconds and prints
-`upper density <= 0.085026240`. Previous best upper bound: 0.09857010 (DeCorte, de Oliveira Filho, Vallentin).
+(P_l = U_l/(l+1), up to degree L = 24, explicit tail bounds beyond), with Boolean inequalities tested against Bernstein
+polynomials of degree K = 14 (weight sqrt(1-c^2)), positive semidefinite moment matrices, Bessel bridges
+(w_l(x) = 2 J_{l+1}(x)/x) to the pair correlation, F(1) = 0 and F'(1) = 0. Eleven radii.
+`python3 verify4.py cert.json` (about 3 minutes) prints `upper density <= 0.073575332`; the independently written
+`python3 indep/verify_indep.py cert.json` (about 1 minute) rebuilds every constraint from its tag, uses its own kernel
+check, and prints `<= 0.073575331`. Since 1/0.073575332 = 13.59, the measurable chromatic number of R^4 is at least 14,
+and by Davies' theorem so is the chromatic number. Previous best upper bound: 0.09857010 (DeCorte, de Oliveira Filho,
+Vallentin), giving chi >= 11.
 
 ## 기존 결과와 비교
 
-| 상한 | 출처 |
-|---|---|
-| 0.1168 | 단순 LP (Oliveira–Vallentin 방식, 이 코드로 재현) |
-| 0.09857010 | DeCorte–de Oliveira Filho–Vallentin, Davies 2026 표 1에서도 그대로 |
-| **0.085026240** | 이 저장소 (반지름 5개, K = 12, L = 16) |
-
-1/m₁ 하한: 1/0.09857 ≈ 10.1 → χ ≥ 11 (기존), 1/0.085026 ≈ 11.76 → **χ ≥ 12**.
+| 상한 | 1/상한 | χ ≥ | 출처 |
+|---|---|---|---|
+| 0.1168 | 8.6 | 9 | 단순 LP (Oliveira–Vallentin 방식, 이 코드로 재현) |
+| 0.09857010 | 10.1 | 11 | DeCorte–de Oliveira Filho–Vallentin (Davies 2026 표 1에서도 그대로) |
+| 0.085026240 | 11.8 | 12 | 이 방식, 반지름 5개, K = 12, L = 16 (이전 버전) |
+| **0.073575332** | **13.6** | **14** | 이 방식, 반지름 11개, K = 14, L = 24 (이 버전) |
 
 ## 방법
 
@@ -42,26 +44,36 @@ polynomials of degree K = 12 (weight sqrt(1-c^2)), positive semidefinite moment 
 - 양의 준정부호: 각 ℓ에서 M_ℓ ⪰ 0 (ℓ = 0은 테두리 [1, φ(r_i)] 포함), 다리 행렬 B_ℓ(μ) − M_ℓ ⪰ 0 (반지름 1 포함, ℓ = 0은 δ 포함).
 - ℓ > L 부분은 띠별 오차 변수 |e_b| ≤ ρ_b(c)(s_bi + s_bj)/2, ρ_b ≥ 1/((lo+1) sin θ)로 엄밀히 처리.
 
-검증기(`verify4.py`)는 승수 y_eq, y_le ≥ 0, Z ⪰ 0(정확한 유리수로 확인)에 대해
+각 제약의 근거: 모든 양은 주기 집합 A에 대한 평균 E_x[1_A(x)1_A(x+p)1_A(x+q)] 같은 Gram 핵에서 나오고,
+회전 평균을 거쳐 구면 조화 전개 계수의 양의 준정부호성이 된다. F′(1) = 0은 F ≥ 0, F(1) = 0에서, 점 값은
+Mercer 전개(Σ h_ℓ M_ℓ[ii] = φ(r_i)로 절대 수렴)에서, 다리 행렬은 가중치 1 − 1_A의 Gram 핵에서 나온다.
+
+검증기는 승수 y_eq, y_le ≥ 0, Z ⪰ 0(정확한 유리수로 확인)에 대해
 C0 + Σ G_v x_v + ∫ g dμ ≤ 0을 정확히 합산하고, 모든 t > 0에서 g(t) ≥ −η임을 확인한 뒤
 δ ≤ (−C0 + Σ|G_v| B_v + η) / G_δ를 낸다 (|φ|, |M|, s ≤ 1, |e_b| ≤ ρ_b).
-g(t) ≥ −η는 [0, T]를 정확한 유리수 끝점의 구간으로 덮어 각 구간에서 중점 값·도함수(공 산술)와 |g″| 상계로 확인하고,
-t ≥ T는 Landau 부등식 |J_ν(x)| ≤ 0.7858 x^(−1/3)으로 처리한다.
+
+- `verify4.py`: g(t) ≥ −η를 [0, T]에서 정확한 유리수 끝점의 구간으로 덮어 각 구간에서 중점 값·도함수(공 산술)와
+  |g″| 상계로 확인, t ≥ T는 Landau 부등식 |J_ν(x)| ≤ 0.7858 x^(−1/3)으로 처리.
+- `indep/verify_indep.py`: `build4.py`와 `verify4.py`를 쓰지 않고 각 제약을 인증서의 태그와 점 목록에서 다시 만든다
+  (chord는 거리가 정확히 1인지, reroot는 같은 삼각형인지 확인). 커널은 [0, 2]에서 정확한 유리수 Taylor 급수,
+  [2, T]에서 폭 1/2 조각별 13차 Taylor 다항식(공 산술)과 나머지 항 상계, t ≥ T는 Landau 부등식.
 
 ## 검증
 
-필요: Python 3, numpy, python-flint. 약 20초.
+필요: Python 3, numpy, python-flint.
 
 ```
-python3 verify4.py cert.json
+python3 verify4.py cert.json              # 약 3분
+python3 indep/verify_indep.py cert.json   # 약 1분
 ```
 
-마지막 줄: `RESULT: ... upper density <= 0.085026240`. 실행 결과는 `verify_output.txt`.
+마지막 줄: `RESULT: ... upper density <= 0.073575332` / `<= 0.073575331` (마지막 자리 반올림 차이).
+실행 결과는 `verify_output.txt`, `indep/verify_output.txt`.
 
-독립 점검 (`checks/`):
-- `recheck_lagrangian.py cert.json`: 별도 코드로 정확 재합산, B = 0.085026238211.
+추가 점검 (`checks/`, 반지름 5개 인증서 기준으로 작성됨):
+- `recheck_lagrangian.py`: 별도 코드로 정확 재합산.
 - `check_formulas.py`: Bernstein 계수, 덧셈 정리, F′(1) 식, 띠 상계, Landau 상수, 도함수 상계를 수치로 대조.
-- `ballset_test.py`: 4차원 공 하나(반지름 0.45, 0.7, 1.2)에 대해 모든 양을 따로 계산해 코드의 제약 3139개에 대입. 모두 성립 (`ball_*.txt`).
+- `ballset_test.py`: 4차원 공 하나(반지름 0.45, 0.7, 1.2)에 대해 모든 양을 따로 계산해 코드의 제약에 대입. 모두 성립 (`ball_*.txt`).
 - `delta_atom_check.py`: δ가 모든 제약에 μ의 t = 0 원자로 일관되게 들어가는지 확인.
 
 ## 파일
@@ -69,21 +81,21 @@ python3 verify4.py cert.json
 | 파일 | 내용 |
 |---|---|
 | `verify4.py` | 검증기 |
-| `build4.py` | 완화 문제의 제약을 정확한 산술로 만드는 코드 (검증기와 탐색이 같이 씀) |
-| `cert.json` | 승수 (정수/10¹⁵), 반지름 1/5 2/5 3/5 4/5 1, K = 12, L = 16, η = 10⁻⁵ |
-| `search/` | 승수를 찾은 코드 (증명에는 쓰이지 않음): `search4.py` (원문제, cvxpy + Clarabel), `mkcert4.py` (반올림) |
-| `checks/` | 위의 독립 점검 스크립트와 출력 |
+| `build4.py` | 완화 문제의 제약을 정확한 산술로 만드는 코드 (`verify4.py`와 탐색이 같이 씀) |
+| `indep/verify_indep.py` | 처음부터 따로 짠 두 번째 검증기 |
+| `cert.json` | 승수 (정수/10¹⁵), 점 목록, 제약 태그. K = 14, L = 24, η = 2×10⁻⁵ |
+| `search/` | 승수를 찾은 코드 (증명에는 쓰이지 않음): `search4.py` (원문제, cvxpy + Clarabel), `mkcert4.py` (반올림), `loop4.sh` |
+| `checks/` | 위의 추가 점검 스크립트와 출력 |
 
-재현: `K=12 L=16 TFAR=2000 NFAR=200 python3 search/search4.py r5.pkl 1/5 2/5 3/5 4/5 1`,
-그다음 `python3 search/mkcert4.py r5.pkl cert.json 1e-5`.
+반지름: 1/8 1/5 321/1000 413/1000 27/50 333/500 4/5 9/10 521/500 6/5 7/5.
+재현: `K=14 L=24 TFINE=40 TFAR=3000 NFAR=300 bash search/loop4.sh r11 2e-5 <반지름 11개>`
+(첫 풀이에서 커널이 내려간 t 지점을 격자에 더한 두 번째 풀이가 이 인증서).
 
 ## 한계와 주의
 
 - 수학자 검토 없음. 기존 상한보다 크게 낮은 값이라 독립적인 재검토가 특히 필요하다.
-- 일반 가측집합에서 주기 집합으로의 환원, 연속성·Mercer 전개 등 표준 논증은 위 요약에만 있다.
 - 꼬리 처리에 Landau(2000)의 상수 c = 0.7857468704…를 인용한다 (수치로도 ν = 0에서 최대 0.78574687 확인).
-- χ(ℝ⁴) ≥ 12는 Davies의 정리(χ = χ_m in ℝ⁴, 2026-10 예비 원고)에 기댄다. 가측 색칠수 χ_m(ℝ⁴) ≥ 12는 이 인증서만으로 나온다.
-- 부동소수 계산으로는 반지름 11개, K = 14, L = 24에서 0.0736까지 내려간다. 인증서는 아직 만들지 않았다.
+- χ(ℝ⁴) ≥ 14는 Davies의 정리(χ = χ_m in ℝ⁴, 2026-10 예비 원고)에 기댄다. 가측 색칠수 χ_m(ℝ⁴) ≥ 14는 이 인증서만으로 나온다.
 
 ## 인용
 

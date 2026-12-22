@@ -138,7 +138,8 @@ def main(path):
     B = (-C0 + resid + eta) / Gd
     Bd = Fr(math.ceil(float(B) * 10 ** 9 + 1), 10 ** 9); need(Bd > B, "rounding")
     print("RESULT: every measurable set in R^4 avoiding unit distances has upper density <= %.9f   (verified; %.0fs)" % (float(Bd), time.time() - T0))
-    if Bd < Fr(1, 11): print("        This is smaller than 1/11, so the measurable chromatic number of R^4 is at least 12.")
+    k = math.ceil(1 / Bd) if (1 / Bd).denominator != 1 else int(1 / Bd)
+    print("        1/%.9f = %.4f, so the measurable chromatic number of R^4 is at least %d." % (float(Bd), float(1 / Bd), k))
 
 
 # ---------------------------------------------------------------- kernel covering (worker)

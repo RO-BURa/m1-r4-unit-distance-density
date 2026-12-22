@@ -1,12 +1,12 @@
-system: 3139 constraints, 5 radii, 75 point evaluations, L = 16, K = 12, SOS - (D = 8) (0s)
+system: 12751 constraints, 11 radii, 522 point evaluations, L = 24, K = 14, SOS - (D = 12) (1s)
 band bounds checked
-multipliers: 56 eq, 3039 le, 34 psd (all PSD, exact) (0s)
-identity: G_delta = 0.999999999796, C0 = -0.0850161882, residual bound 5.004e-08;  kernel: 600 Om terms, 255 products, const 3.535952e-02, J2 -2.981e-02
-  tail: for t >= 64.0, |g - c_1| <= 2.451e-02 < c_1 + eta = 3.537e-02
-  kernel g(t) >= -eta verified on [0, 64.0] (exact rational interval ends), 2569 evaluations (min of g about -0.035364027 at t = 17.6610) (16s)
-RESULT: every measurable set in R^4 avoiding unit distances has upper density <= 0.085026240   (verified; 16s)
-        This is smaller than 1/11, so the measurable chromatic number of R^4 is at least 12.
+multipliers: 365 eq, 12314 le, 50 psd (all PSD, exact) (1s)
+identity: G_delta = 0.999999997992, C0 = -0.0735549533, residual bound 3.767e-07;  kernel: 604 Om terms, 1950 products, const 3.150777e-02, J2 -1.206e-01
+  tail: for t >= 244.1, |g - c_1| <= 2.554e-02 < c_1 + eta = 3.153e-02
+  kernel g(t) >= -eta verified on [0, 245.0] (exact rational interval ends), 14805 evaluations (min of g about -0.031511105 at t = 42.5777) (198s)
+RESULT: every measurable set in R^4 avoiding unit distances has upper density <= 0.073575332   (verified; 198s)
+        1/0.073575332 = 13.5915, so the measurable chromatic number of R^4 is at least 14.
 
-real	0m16.502s
-user	1m1.860s
-sys	0m0.094s
+real	3m18.490s
+user	9m25.129s
+sys	0m5.551s
