@@ -1,0 +1,27 @@
+rho = 0.450 (unit-avoiding: True); phi(r_i) = [0.631989 0.317744 0.101939 0.007439 0.      ]
+diag normalisation: phi(r_i) - sum_{l<=128} h_l M_l[ii] = [0.001252 0.001405 0.000829 0.000132 0.      ]
+mu mass (should be 1): 0.999529
+mu vs geometry: |phi(d) - int Om(td) dmu| <= 6.3e-11 ;  |int w_l w_l dmu - int phi(d(c)) P_l dw| <= 1.6e-13
+int J_2 dmu = 3.49e-09  (dF1; = -phi'(1)/2 = -0.00e+00)
+largest violation per family (numerical error level ~1e-5 expected):
+   F1         0.00e+00
+   bern-Lo    0.00e+00
+   bern-Si    0.00e+00
+   bern-Sj    0.00e+00
+   bern-U     0.00e+00
+   bern-V     0.00e+00
+   bridge     2.71e-20
+   chord      6.00e-18
+   dF1        3.49e-09
+   diag       3.33e-16
+   err        0.00e+00
+   mass       0.00e+00
+   mode       0.00e+00
+   phi<=1     0.00e+00
+   phi>=0     0.00e+00
+   phiR       0.00e+00
+   reroot     5.11e-07
+   s>=0       0.00e+00
+closest-to-tight Bernstein row value per type (0 = tight): {'U': '-3.71e-15', 'Lo': '0.00e+00', 'Si': '0.00e+00', 'V': '-3.57e-03', 'Sj': '0.00e+00'}
+certificate Lagrangian at this point (sum y*value - <Z,X>; must be <= 0 up to num. error): -6.051e-02
+reroot (direct triangle volumes): max |difference| = 1.4e-06
